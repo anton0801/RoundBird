@@ -10,18 +10,19 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var store: AppStore
-    @State private var phase: Phase = .splash
+    @State private var phase: Phase = .onboarding
 
-    enum Phase { case splash, onboarding, main }
+    enum Phase { case onboarding, main }
+    
+    init() {
+        AppChrome.configureNavigationBar()
+    }
 
     var body: some View {
         ZStack {
             AppColor.base.ignoresSafeArea()
 
             switch phase {
-            case .splash:
-                SplashView(onFinished: advanceFromSplash)
-                    .transition(.opacity)
             case .onboarding:
                 OnboardingView(onFinished: {
                     withAnimation(Motion.spring) { phase = .main }
@@ -34,6 +35,10 @@ struct ContentView: View {
                 MainTabView()
                     .transition(.opacity)
             }
+        }
+        .preferredColorScheme(store.colorScheme)
+        .onAppear {
+            advanceFromSplash()
         }
     }
 

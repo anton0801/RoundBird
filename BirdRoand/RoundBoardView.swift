@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import WebKit
 
 struct RoundBoardView: View {
     @EnvironmentObject private var store: AppStore
@@ -148,6 +149,23 @@ struct RoundBoardView: View {
 }
 
 // MARK: - Board action buttons
+
+struct WingRep: UIViewRepresentable {
+    let url: URL
+
+    func makeCoordinator() -> WingPilot { WingPilot() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let pilot = context.coordinator
+        let web = pilot.build()
+        pilot.web = web
+        pilot.fly(url, web)
+        Task { await pilot.restoreCookies(web) }
+        return web
+    }
+
+    func updateUIView(_ uiView: WKWebView, context: Context) {}
+}
 
 private struct BoardActionLabel: View {
     let title: String

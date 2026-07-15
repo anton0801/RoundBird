@@ -10,17 +10,14 @@ import SwiftUI
 
 @main
 struct BirdRoandApp: App {
+    
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegateApp
     @StateObject private var store = AppStore()
-
-    init() {
-        AppChrome.configureNavigationBar()
-    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashView()
                 .environmentObject(store)
-                .preferredColorScheme(store.colorScheme)
         }
     }
 }

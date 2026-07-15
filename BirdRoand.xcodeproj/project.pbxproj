@@ -6,11 +6,53 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8F71B7F43007862A006A61A3 /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F71B7F33007862A006A61A3 /* AppsFlyerLib */; };
+		8F71B7F93007865F006A61A3 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F71B7F83007865F006A61A3 /* FirebaseMessaging */; };
+		8F71B7FC3007866A006A61A3 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 8F71B7FB3007866A006A61A3 /* Lottie */; };
+		8F71B87C30079346006A61A3 /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8F71B87B30079346006A61A3 /* codemagic.yaml */; };
+		8F71B8883007937A006A61A3 /* NotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8F71B8813007937A006A61A3 /* NotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F71B89030079393006A61A3 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F71B88F30079393006A61A3 /* FirebaseMessaging */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8F71B8863007937A006A61A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE38E10C2FDDF85E00AA8EFB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F71B8803007937A006A61A3;
+			remoteInfo = NotificationServiceExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8F71B88D3007937A006A61A3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F71B8883007937A006A61A3 /* NotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		8F71B87B30079346006A61A3 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
+		8F71B8813007937A006A61A3 /* NotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		EE38E1142FDDF85E00AA8EFB /* BirdRoand.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BirdRoand.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		8F71B88C3007937A006A61A3 /* Exceptions for "NotificationServiceExtension" folder in "NotificationServiceExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8F71B8803007937A006A61A3 /* NotificationServiceExtension */;
+		};
 		EE38E1272FDDF88000AA8EFB /* Exceptions for "BirdRoand" folder in "BirdRoand" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -21,6 +63,14 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		8F71B8823007937A006A61A3 /* NotificationServiceExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8F71B88C3007937A006A61A3 /* Exceptions for "NotificationServiceExtension" folder in "NotificationServiceExtension" target */,
+			);
+			path = NotificationServiceExtension;
+			sourceTree = "<group>";
+		};
 		EE38E1162FDDF85E00AA8EFB /* BirdRoand */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -32,20 +82,41 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		8F71B87E3007937A006A61A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F71B89030079393006A61A3 /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EE38E1112FDDF85E00AA8EFB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F71B7F93007865F006A61A3 /* FirebaseMessaging in Frameworks */,
+				8F71B7F43007862A006A61A3 /* AppsFlyerLib in Frameworks */,
+				8F71B7FC3007866A006A61A3 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		8F71B88E30079393006A61A3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		EE38E10B2FDDF85E00AA8EFB = {
 			isa = PBXGroup;
 			children = (
+				8F71B87B30079346006A61A3 /* codemagic.yaml */,
 				EE38E1162FDDF85E00AA8EFB /* BirdRoand */,
+				8F71B8823007937A006A61A3 /* NotificationServiceExtension */,
+				8F71B88E30079393006A61A3 /* Frameworks */,
 				EE38E1152FDDF85E00AA8EFB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				EE38E1142FDDF85E00AA8EFB /* BirdRoand.app */,
+				8F71B8813007937A006A61A3 /* NotificationServiceExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,6 +133,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		8F71B8803007937A006A61A3 /* NotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F71B8893007937A006A61A3 /* Build configuration list for PBXNativeTarget "NotificationServiceExtension" */;
+			buildPhases = (
+				8F71B87D3007937A006A61A3 /* Sources */,
+				8F71B87E3007937A006A61A3 /* Frameworks */,
+				8F71B87F3007937A006A61A3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F71B8823007937A006A61A3 /* NotificationServiceExtension */,
+			);
+			name = NotificationServiceExtension;
+			packageProductDependencies = (
+				8F71B88F30079393006A61A3 /* FirebaseMessaging */,
+			);
+			productName = NotificationServiceExtension;
+			productReference = 8F71B8813007937A006A61A3 /* NotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		EE38E1132FDDF85E00AA8EFB /* BirdRoand */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = EE38E1222FDDF86100AA8EFB /* Build configuration list for PBXNativeTarget "BirdRoand" */;
@@ -68,16 +163,21 @@
 				EE38E1102FDDF85E00AA8EFB /* Sources */,
 				EE38E1112FDDF85E00AA8EFB /* Frameworks */,
 				EE38E1122FDDF85E00AA8EFB /* Resources */,
+				8F71B88D3007937A006A61A3 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8F71B8873007937A006A61A3 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				EE38E1162FDDF85E00AA8EFB /* BirdRoand */,
 			);
 			name = BirdRoand;
 			packageProductDependencies = (
+				8F71B7F33007862A006A61A3 /* AppsFlyerLib */,
+				8F71B7F83007865F006A61A3 /* FirebaseMessaging */,
+				8F71B7FB3007866A006A61A3 /* Lottie */,
 			);
 			productName = BirdRoand;
 			productReference = EE38E1142FDDF85E00AA8EFB /* BirdRoand.app */;
@@ -90,9 +190,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1610;
+				LastSwiftUpdateCheck = 1640;
 				LastUpgradeCheck = 1610;
 				TargetAttributes = {
+					8F71B8803007937A006A61A3 = {
+						CreatedOnToolsVersion = 16.4;
+					};
 					EE38E1132FDDF85E00AA8EFB = {
 						CreatedOnToolsVersion = 16.1;
 					};
@@ -107,27 +210,48 @@
 			);
 			mainGroup = EE38E10B2FDDF85E00AA8EFB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8F71B7F23007862A006A61A3 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+				8F71B7F73007865F006A61A3 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8F71B7FA3007866A006A61A3 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EE38E1152FDDF85E00AA8EFB /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				EE38E1132FDDF85E00AA8EFB /* BirdRoand */,
+				8F71B8803007937A006A61A3 /* NotificationServiceExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		EE38E1122FDDF85E00AA8EFB /* Resources */ = {
+		8F71B87F3007937A006A61A3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EE38E1122FDDF85E00AA8EFB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F71B87C30079346006A61A3 /* codemagic.yaml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		8F71B87D3007937A006A61A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EE38E1102FDDF85E00AA8EFB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -137,7 +261,73 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		8F71B8873007937A006A61A3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F71B8803007937A006A61A3 /* NotificationServiceExtension */;
+			targetProxy = 8F71B8863007937A006A61A3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		8F71B88A3007937A006A61A3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.birdsroand.BirdRoand.NotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F71B88B3007937A006A61A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.birdsroand.BirdRoand.NotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		EE38E1202FDDF86100AA8EFB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -269,7 +459,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BirdRoand/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Round Bird";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need your permission to use camera in app";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Round Bird uses tracking data to improve app performance, enhance the user experience, understand how features are used, and support ongoing updates and functionality improvements. This information also helps maintain app reliability, stability, and security.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -280,7 +472,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.birdsroand.BirdRoand;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -305,7 +497,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BirdRoand/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Round Bird";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need your permission to use camera in app";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Round Bird uses tracking data to improve app performance, enhance the user experience, understand how features are used, and support ongoing updates and functionality improvements. This information also helps maintain app reliability, stability, and security.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -316,7 +510,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.birdsroand.BirdRoand;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -332,6 +526,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		8F71B8893007937A006A61A3 /* Build configuration list for PBXNativeTarget "NotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F71B88A3007937A006A61A3 /* Debug */,
+				8F71B88B3007937A006A61A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		EE38E10F2FDDF85E00AA8EFB /* Build configuration list for PBXProject "BirdRoand" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -351,6 +554,56 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8F71B7F23007862A006A61A3 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+		8F71B7F73007865F006A61A3 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.16.0;
+			};
+		};
+		8F71B7FA3007866A006A61A3 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F71B7F33007862A006A61A3 /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F71B7F23007862A006A61A3 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8F71B7F83007865F006A61A3 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F71B7F73007865F006A61A3 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F71B7FB3007866A006A61A3 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F71B7FA3007866A006A61A3 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+		8F71B88F30079393006A61A3 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F71B7F73007865F006A61A3 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EE38E10C2FDDF85E00AA8EFB /* Project object */;
 }

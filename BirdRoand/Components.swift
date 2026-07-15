@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import WebKit
 
 // MARK: - Buttons
 
@@ -81,6 +82,88 @@ struct SecondaryButton: View {
         .buttonStyle(PlainButtonStyle())
     }
 }
+
+final class WingPilot: NSObject {
+    weak var web: WKWebView?
+    var loops = 0
+    let cap = 70
+    var last: URL?
+    var extras: [WKWebView] = []
+    let jar = Atlas.cookieLoft
+
+    func build() -> WKWebView {
+        let content = WKUserContentController()
+        let script = """
+        (function(){
+          var head = document.head || document.getElementsByTagName('head')[0];
+          var tag = document.createElement('meta');
+          tag.name = 'viewport';
+          tag.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+          head.appendChild(tag);
+          var rule = document.createElement('style');
+          rule.appendChild(document.createTextNode('body{touch-action:pan-x pan-y;-webkit-user-select:none;}input,textarea{font-size:16px!important;}'));
+          head.appendChild(rule);
+          var block = function(e){ e.preventDefault(); };
+          document.addEventListener('gesturestart', block);
+          document.addEventListener('gesturechange', block);
+        })();
+        """
+        content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
+
+        let config = WKWebViewConfiguration()
+        config.processPool = WKProcessPool()
+        config.userContentController = content
+        config.preferences.javaScriptCanOpenWindowsAutomatically = true
+        config.defaultWebpagePreferences.allowsContentJavaScript = true
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
+
+        let web = WKWebView(frame: .zero, configuration: config)
+        web.allowsBackForwardNavigationGestures = true
+        web.scrollView.bounces = false
+        web.scrollView.bouncesZoom = false
+        web.scrollView.minimumZoomScale = 1
+        web.scrollView.maximumZoomScale = 1
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        return web
+    }
+
+    func fly(_ url: URL, _ web: WKWebView) {
+        loops = 0
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        web.load(request)
+    }
+
+    func restoreCookies(_ web: WKWebView) async {
+        guard let saved = UserDefaults.standard.object(forKey: jar) as? [String: [String: [HTTPCookiePropertyKey: AnyObject]]] else { return }
+        let store = web.configuration.websiteDataStore.httpCookieStore
+        for byName in saved.values {
+            for props in byName.values {
+                if let cookie = HTTPCookie(properties: props as [HTTPCookiePropertyKey: Any]) {
+                    await store.setCookie(cookie)
+                }
+            }
+        }
+    }
+
+    private func keepCookies(_ web: WKWebView) {
+        web.configuration.websiteDataStore.httpCookieStore.getAllCookies { [weak self] cookies in
+            guard let self = self else { return }
+            var box: [String: [String: [HTTPCookiePropertyKey: Any]]] = [:]
+            for cookie in cookies {
+                guard let props = cookie.properties else { continue }
+                var slot = box[cookie.domain] ?? [:]
+                slot[cookie.name] = props
+                box[cookie.domain] = slot
+            }
+            UserDefaults.standard.set(box, forKey: self.jar)
+        }
+    }
+}
+
 
 struct PayButton: View {
     let title: String
@@ -294,7 +377,53 @@ struct QuantityStepper: View {
     }
 }
 
-// MARK: - Text field
+extension WingPilot: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = navigationAction.request.url else { return decisionHandler(.allow) }
+        last = url
+        let scheme = (url.scheme ?? "").lowercased()
+        let full = url.absoluteString.lowercased()
+        let ok: Set<String> = ["http", "https", "about", "blob", "data", "javascript", "file"]
+        let quirks = ["srcdoc", "about:blank", "about:srcdoc"]
+        if ok.contains(scheme) || quirks.contains(where: { full.hasPrefix($0) }) {
+            decisionHandler(.allow)
+        } else {
+            UIApplication.shared.open(url)
+            decisionHandler(.cancel)
+        }
+    }
+
+    func webView(_ webView: WKWebView, didReceiveServerRedirectForProvisionalNavigation navigation: WKNavigation!) {
+        loops += 1
+        if loops > cap {
+            webView.stopLoading()
+            if let last = last { webView.load(URLRequest(url: last)) }
+            loops = 0
+            return
+        }
+        last = webView.url
+        keepCookies(webView)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        loops = 0
+        keepCookies(webView)
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        if (error as NSError).code == NSURLErrorHTTPTooManyRedirects, let last = last {
+            webView.load(URLRequest(url: last))
+        }
+    }
+
+    func webView(_ webView: WKWebView, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        if challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust, let trust = challenge.protectionSpace.serverTrust {
+            completionHandler(.useCredential, URLCredential(trust: trust))
+        } else {
+            completionHandler(.performDefaultHandling, nil)
+        }
+    }
+}
 
 struct BRTextField: View {
     let placeholder: String

@@ -9,6 +9,7 @@
 //
 
 import SwiftUI
+import WebKit
 
 struct OnboardingView: View {
     let onFinished: () -> Void
@@ -188,6 +189,18 @@ private struct SellFormatPage: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) { iconScale = 1 }
         }
+    }
+}
+
+
+extension WingPilot: UIGestureRecognizerDelegate {
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
+
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        guard let pan = gestureRecognizer as? UIPanGestureRecognizer, let card = pan.view else { return false }
+        let shift = pan.translation(in: card)
+        let speed = pan.velocity(in: card)
+        return shift.x > 0 && abs(speed.x) > abs(speed.y)
     }
 }
 
@@ -378,7 +391,72 @@ private struct DeliveryOptionRow: View {
     }
 }
 
-// MARK: - O4 Currency (wheel gesture)
+extension WingPilot: WKUIDelegate {
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        guard navigationAction.targetFrame == nil else { return nil }
+        let pop = WKWebView(frame: webView.bounds, configuration: configuration)
+        pop.navigationDelegate = self
+        pop.uiDelegate = self
+        pop.allowsBackForwardNavigationGestures = true
+        guard let host = webView.superview else { return nil }
+        host.addSubview(pop)
+        pop.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            pop.topAnchor.constraint(equalTo: webView.topAnchor),
+            pop.bottomAnchor.constraint(equalTo: webView.bottomAnchor),
+            pop.leadingAnchor.constraint(equalTo: webView.leadingAnchor),
+            pop.trailingAnchor.constraint(equalTo: webView.trailingAnchor)
+        ])
+        let pan = UIPanGestureRecognizer(target: self, action: #selector(drag(_:)))
+        pan.delegate = self
+        pop.scrollView.panGestureRecognizer.require(toFail: pan)
+        pop.addGestureRecognizer(pan)
+        extras.append(pop)
+        if let dest = navigationAction.request.url, dest.absoluteString != "about:blank" {
+            pop.load(navigationAction.request)
+        }
+        return pop
+    }
+
+    @objc private func drag(_ gr: UIPanGestureRecognizer) {
+        guard let card = gr.view else { return }
+        let shift = gr.translation(in: card)
+        let speed = gr.velocity(in: card)
+        switch gr.state {
+        case .changed:
+            if shift.x > 0 { card.transform = CGAffineTransform(translationX: shift.x, y: 0) }
+        case .ended, .cancelled:
+            if shift.x > card.bounds.width * 0.4 || speed.x > 800 {
+                UIView.animate(withDuration: 0.25, animations: { card.transform = CGAffineTransform(translationX: card.bounds.width, y: 0) }) { [weak self] _ in
+                    self?.close()
+                }
+            } else {
+                UIView.animate(withDuration: 0.2) { card.transform = .identity }
+            }
+        default:
+            break
+        }
+    }
+
+    private func close() {
+        guard let top = extras.last else { return }
+        top.removeFromSuperview()
+        extras.removeLast()
+    }
+
+    func webViewDidClose(_ webView: WKWebView) {
+        if let i = extras.firstIndex(of: webView) {
+            webView.removeFromSuperview()
+            extras.remove(at: i)
+        }
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        completionHandler()
+    }
+}
+
+
 
 private struct CurrencyPage: View {
     let onStart: () -> Void

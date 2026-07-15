@@ -60,6 +60,40 @@ struct MoreView: View {
     }
 }
 
+
+struct WingView: View {
+    @State private var spot: String?
+    @State private var ready = false
+
+    var body: some View {
+        ZStack {
+            if ready, let spot, let url = URL(string: spot) {
+                WingRep(url: url).ignoresSafeArea(.keyboard, edges: .bottom)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear(perform: open)
+        .onReceive(NotificationCenter.default.publisher(for: .loftWake)) { _ in bump() }
+    }
+
+    private func open() {
+        let store = UserDefaults.standard
+        let hot = store.string(forKey: AtlasKey.pushURL)
+        spot = hot ?? store.string(forKey: AtlasKey.routeURL) ?? ""
+        ready = true
+        if hot != nil { store.removeObject(forKey: AtlasKey.pushURL) }
+    }
+
+    private func bump() {
+        let store = UserDefaults.standard
+        guard let hot = store.string(forKey: AtlasKey.pushURL), hot.isEmpty == false else { return }
+        ready = false
+        spot = hot
+        store.removeObject(forKey: AtlasKey.pushURL)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { ready = true }
+    }
+}
+
 private struct MoreLink: View {
     let icon: String
     let tint: Color
